@@ -37,16 +37,16 @@ a{color:#9b005d;font-weight:700}.foot{padding:28px 22px 44px;color:#555;line-hei
 <header class="hero"><div class="wrap">
 <span class="badge">Premier League · 2026–27 · League-wide</span>
 <h1>Life is like a<br>distribution curve.</h1>
-<p><strong>xG scored &amp; conceded, GW1–38.</strong> GW1–11 played · GW12–38 predicted. Pick a club below for its weekly W/D/L, Over/Under and BTTS predictions.</p>
+<p><strong>xG scored &amp; conceded, GW1–38.</strong> GW1–12 played · GW13–38 predicted. Pick a club below for its weekly W/D/L, Over/Under and BTTS predictions.</p>
 <p><button id="installBtn" style="display:none;background:var(--green);color:#063b1e;border:0;padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer">📲 Install this app</button> <span style="font-size:13px">Now a Progressive Web App: install it, open it offline, and filter by club below for weekly predictions.</span></p>
 </div></header>
 
 <main class="wrap">
 <section class="kpis">
-<div class="kpi"><b>1.41</b><span><strong>Mean xG scored</strong> per team, per match — GW1–11 (Opta-calibrated, see Methodology)</span></div>
-<div class="kpi"><b>0.26</b><span><strong>SD of a gameweek average</strong> (σ of the 11 GW means). A single team-match varies far more.</span></div>
-<div class="kpi"><b>303</b><span><strong>Actual goals</strong> in 110 matches = 2.75 / match (FBref scores, counted match-by-match)</span></div>
-<div class="kpi"><b>310.69</b><span><strong>Season Opta xG</strong> summed over all 20 clubs (Squawka) = 2.82 xG / match, 1.41 / team</span></div>
+<div class="kpi"><b>1.44</b><span><strong>Mean xG scored</strong> per team, per match — GW1–12 refit (Opta-calibrated, see Methodology)</span></div>
+<div class="kpi"><b>0.26</b><span><strong>SD of a gameweek average</strong> (σ of the 12 GW means). A single team-match varies far more.</span></div>
+<div class="kpi"><b>336</b><span><strong>Actual goals</strong> in 120 matches = 2.80 / match (GW12 added 33)</span></div>
+<div class="kpi"><b>GW12: 3/10</b><span><strong>GW12 audit:</strong> W/D/L 3/10 · Over 5/10 · BTTS 6/10 · goals MAE 1.07, xG MAE 0.64 where Opta match xG published. Scorecard in club section</span></div>
 <div class="kpi"><b>GW6 · GW8</b><span><strong>The tails:</strong> highest GW mean 1.85 (10–12 Oct) · lowest 0.97 (23–25 Oct)</span></div>
 </section>
 
@@ -54,14 +54,14 @@ a{color:#9b005d;font-weight:700}.foot{padding:28px 22px 44px;color:#555;line-hei
 <h2>📈 Distribution curve — xG by gameweek (GW1–38)</h2>
 <p><strong>Definition:</strong> xG per team-match = gameweek xG ÷ 20. League-wide, Scored = Conceded (every chance created is conceded by someone) — club splits below break the mirror. Pink = 68%/95% projection bands.</p>
 <div style="height:520px"><canvas id="main"></canvas></div>
-<p class="note"><strong>Solid</strong> = GW1–11 actual (est.) · <strong>dashed</strong> = GW12–38 projection · <strong>gold</strong> = Fourier-smoothed / Fourier projection. Hover for dates.</p>
+<p class="note"><strong>Solid</strong> = GW1–12 actual (est.) · <strong>dashed</strong> = GW13–38 projection · <strong>gold</strong> = Fourier-smoothed / Fourier projection. Hover for dates.</p>
 </section>
 
 <section class="card">
 <h2>🌊 Fourier, in one screen</h2>
 <ul>
-<li><strong>Denoise:</strong> low-pass Fourier (k≤2) smooths GW1–11 — gold line. Residuals = actual − smoothed (chart below).</li>
-<li><strong>Project:</strong> ridge-regularised seasonal wave (38/19 GW) → GW12–38 between 1.37–1.50. Naive unregularised fit explodes to xG≈35 on 11 points — rejected.</li>
+<li><strong>Denoise:</strong> low-pass Fourier (k≤2) smooths GW1–12 — gold line. Residuals = actual − smoothed (chart below).</li>
+<li><strong>Project:</strong> ridge-regularised seasonal wave (38/19 GW), refit GW1–12 → GW13–38 between 1.44–1.56. Naive unregularised fit explodes to xG≈35 on few points — rejected.</li>
 <li><strong>Rule:</strong> Fourier = smooth cycles only. Red cards, VAR, injuries, weather, congestion = match events (commentary section), added as covariates, never as sine waves.</li>
 </ul>
 <div style="height:240px"><canvas id="resid"></canvas></div>
@@ -69,28 +69,44 @@ a{color:#9b005d;font-weight:700}.foot{padding:28px 22px 44px;color:#555;line-hei
 
 <section class="card" id="clubSection">
 <h2>⚽ Club filter — this club, GW1–38: results, backtest &amp; predictions</h2>
-<p>Everything below is <strong id="clubFollowName">the selected club only</strong>. GW1–11: actual vs no-peeking backtest (prior weeks only) — was it right, how far off, what to check. GW12–38: <strong>three prediction types</strong> — W/D/L, Over/Under 2.5, BTTS — from logistic regression + Poisson, bias-corrected. Short tags only; VAR/weather/red-card tags are <em>things to verify</em>, not proven causes.</p>
+<p>Everything below is <strong id="clubFollowName">the selected club only</strong>. GW1–12: actual vs no-peeking backtest (prior weeks only) — was it right, how far off, what to check. GW13–38: <strong>three prediction types</strong> — W/D/L, Over/Under 2.5, BTTS — from logistic regression + Poisson, bias-corrected. Short tags only; VAR/weather/red-card tags are <em>things to verify</em>, not proven causes.</p>
 <label for="clubSelect" style="font-weight:800;color:var(--pl)">Club:</label>
 <select id="clubSelect" style="font-size:17px;padding:10px 14px;border-radius:10px;border:2px solid var(--pl);margin:8px 0 14px;max-width:100%"></select>
 <p style="font-size:13px;color:#555"><strong>Your criteria applied:</strong> 🏟️ Fortress home (×1.15) only Arsenal, Brighton, Bournemouth, Brentford, Hull — others ×1.00 · cut to ×1.07 when Liverpool/Arsenal visit · ⚔️ derbies: home advantage OFF · 🇪🇺 Europe (UCL: ARS/MCI/MUN/AVL/LIV · UEL: BOU/SUN/CRY · UECL: BHA): −8% away / −4% home in the GW after a European game (+Thu bonus), +2% season-load from GW18, cap −12%. Tags show per row.</p>
 <div style="background:#eef7ee;border:1px solid #bfe3bf;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.6">
 <button id="refreshBtn" style="background:#00a651;color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:900;cursor:pointer;font-size:15px">🔄 Refresh latest team news &amp; re-run predictions</button>
-<span id="refreshStatus" style="font-size:13px;color:#555"> Built-in news snapshot: <strong>26 Nov 2026</strong>. Tapping refresh checks for a newer app version, re-runs all predictions with the player statuses below, and stamps the time. Live sources (open, then toggle any changed player below): <a href="https://www.premierleague.com/en/news/4425344" target="_blank" rel="noopener">Premier League suspensions &amp; 4-yellow risks</a> · <a href="https://www.squawka.com/us/epl-premier-league/premier-league-injuries-and-suspensions/" target="_blank" rel="noopener">Squawka injury/suspension tracker</a> · <a href="https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability" target="_blank" rel="noopener">Liverpool FC availability</a> · <a href="https://www.bbc.com/sport/football" target="_blank" rel="noopener">BBC team news</a>. <em>A static app can't scrape these itself (browser security) — so the human taps the link, the model does the maths.</em></span>
+<span id="refreshStatus" style="font-size:13px;color:#555"> Built-in news snapshot: <strong>29 Nov 2026 (post-GW12)</strong>. Tapping refresh checks for a newer app version, re-runs all predictions with the player statuses below, and stamps the time. Live sources (open, then toggle any changed player below): <a href="https://www.premierleague.com/en/news/4425344" target="_blank" rel="noopener">Premier League suspensions &amp; 4-yellow risks</a> · <a href="https://www.squawka.com/us/epl-premier-league/premier-league-injuries-and-suspensions/" target="_blank" rel="noopener">Squawka injury/suspension tracker</a> · <a href="https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability" target="_blank" rel="noopener">Liverpool FC availability</a> · <a href="https://www.bbc.com/sport/football" target="_blank" rel="noopener">BBC team news</a>. <em>A static app can't scrape these itself (browser security) — so the human taps the link, the model does the maths.</em></span>
 </div>
 <p style="font-size:14px"><strong>⭐ Focus model (detailed, commentary-based):</strong> <span id="focusChips"></span><br><span style="color:#666">Detailed chances/conversion/travel analysis is limited to these six. Other clubs keep the standard model — a standardised model was not working for every team.</span></p>
 <div id="focusPanel" style="display:none;background:#faf5ff;border:1px solid #e5d5f5;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6"></div>
+<div style="background:#fdecec;border:1px solid #f3b8b8;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6">
+<strong>🧾 GW12 audit — predicted (as live before GW12) vs actual</strong>
+<table><thead><tr><th>Match</th><th>Pred xG</th><th>Actual</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Nottm Forest v Chelsea</td><td>1.73–1.04</td><td>3–2</td><td>✅ outcome · Forest xG only 0.57 — finishing/penalty, not process</td></tr>
+<tr><td>Leeds v Coventry</td><td>1.16–0.70</td><td>3–0</td><td>✅ outcome · Leeds actual xG 2.82 — under-rated them</td></tr>
+<tr><td>Man Utd v Brentford</td><td>2.02–2.15</td><td>0–4</td><td>❌❌ Biggest miss. Bounce-back failed again; actual xG 2.43–2.43 — created, then finishing + Lammens errors. No red card.</td></tr>
+<tr><td>Ipswich v Aston Villa</td><td>1.53–1.47</td><td>2–2</td><td>❌ draw · match xG said Villa (0.83–2.21)</td></tr>
+<tr><td>Everton v Liverpool</td><td>1.23–0.95 (LIV page)</td><td>1–1</td><td>❌ draw, xG error 0.14 — best process call. Everton goal = Frimpong own goal; Wirtz assisted Szoboszlai 5'</td></tr>
+<tr><td>Brighton v Newcastle</td><td>2.94–0.81</td><td>0–1</td><td>❌❌ Adjustments stacked to 2.94. Lost to 8' penalty; 25 shots off target. Costinha suspended, Dunk out.</td></tr>
+<tr><td>Crystal Palace v Hull</td><td>1.11–1.62</td><td>2–3</td><td>✅ outcome (coin-flip lean)</td></tr>
+<tr><td>Sunderland v Tottenham</td><td>1.20–1.26</td><td>0–2</td><td>❌ Spurs away win</td></tr>
+<tr><td>Fulham v Bournemouth</td><td>0.89–1.18</td><td>1–2</td><td>❌ away win · Kluivert winner 90+5', then sent off</td></tr>
+<tr><td>Arsenal v Man City</td><td>0.98–0.81</td><td>2–2</td><td>❌ draw · too low both ways: actual xG 2.01–0.95. Raya fit, Rice out, Cherki absent.</td></tr>
+</tbody></table>
+<p style="font-size:13px"><strong>Scorecard:</strong> W/D/L <strong>3/10</strong> · Over <strong>5/10</strong> · BTTS <strong>6/10</strong> · goals MAE 1.07 · <strong>xG MAE 0.64</strong> (5 matches with published xG). <strong>Changes:</strong> bounce-back halved and halved again after consecutive blowouts · xG capped 2.75 · opponent bias correction added · Brighton Europe boost +0.87→+0.30. Sources: AS/FPL, expected-goals.com, Squawka, Guardian/Sky/Liverpool FC.</p>
+</div>
 <div style="background:#fff8e6;border:1px solid #f0d48a;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6">
-<strong>📊 Focus-six: what actually moves the NEXT game?</strong> Measured on the six teams' GW1–11 (60 next-game observations; residual = actual goals − model prediction for that game). Small samples — direction, not gospel.
+<strong>📊 Focus-six: what actually moves the NEXT game?</strong> Measured on the six teams' GW1–12 (residual = actual goals − model prediction). Re-estimated after GW12. Small samples — direction, not gospel.
 <table><thead><tr><th>Factor (previous / current condition)</th><th>n</th><th>Scoring vs prediction</th><th>Pts/game</th><th>Reading</th></tr></thead><tbody>
 <tr><td>Playing away straight after a European midweek</td><td>13</td><td><strong>−0.18</strong></td><td>1.77</td><td>The fatigue effect is real but modest — and mostly an <em>away</em> effect</td></tr>
 <tr><td>Post-Europe at home</td><td>12</td><td>+0.4 approx (all post-Europe +0.15)</td><td>~2.2</td><td>Home comfort largely cancels the midweek</td></tr>
-<tr><td>After a blowout loss (≥3 goals) last week</td><td>4</td><td><strong>+0.82</strong></td><td>2.25</td><td>Bounce-back is the biggest single effect we measured</td></tr>
-<tr><td>After a blowout win (≥3) last week</td><td>9</td><td>−0.24</td><td>2.11</td><td>Mild hangover / regression after big wins</td></tr>
-<tr><td>Finished cold last week (scored ≥1 below prediction)</td><td>18</td><td><strong>+0.51</strong></td><td>2.11</td><td>Finishing regresses <em>up</em> — cold teams bounce</td></tr>
+<tr><td>After a blowout loss (≥3 goals) last week</td><td>6</td><td><strong>+0.42</strong></td><td>—</td><td>Halved after GW12 (United & Chelsea did not bounce in goals) — applied at 50%, halved again after consecutive blowouts</td></tr>
+<tr><td>After a blowout win (≥3) last week</td><td>10</td><td>−0.26</td><td>—</td><td>Mild hangover held (Liverpool drew the derby)</td></tr>
+<tr><td>Finished cold last week (scored ≥1 below prediction)</td><td>20</td><td><strong>+0.28</strong></td><td>—</td><td>Still regresses up, weaker — coefficient cut</td></tr>
 <tr><td>Finished hot last week (≥1 above prediction)</td><td>16</td><td>+0.16</td><td>1.94</td><td>Hot finishing barely persists</td></tr>
 <tr><td>Chelsea (no-Europe control group)</td><td>10</td><td>−0.02</td><td>1.30</td><td>Rest alone isn't winning games — their problem is elsewhere</td></tr>
 </tbody></table>
-<p style="font-size:13px"><strong>Per-team post-Europe split (why one penalty can't fit all):</strong> Brighton <strong>+0.87</strong> after Thursday games (thriving) · Liverpool +0.18 · Man City +0.12 · Arsenal −0.22 · Man Utd −0.20 (and only 0.6 pts/game in those weeks). Next refit: team-specific fatigue coefficients instead of one universal −8%/−4%.</p>
+<p style="font-size:13px"><strong>Per-team post-Europe split (why one penalty can't fit all):</strong> Brighton <strong>+0.30</strong> (was +0.87) · Man City +0.29 · Liverpool +0.08 · Arsenal −0.12 · Man Utd −0.34. Team-specific coefficients now applied (30% of measured, capped).</p>
 <p style="font-size:13px"><strong>Verified commentary events (BBC key-events, extracted so far):</strong> GW1 — João Gomes (Aston Villa) red 40' at Brighton (0–4). GW6 — Gravenberch (Liverpool) red 62' v Man City, all 3 City goals after it. GW11 — Yoro (Man Utd) red 8' at Liverpool (goals 10', 13'); Costinha (Brighton) sent off at Hull — Brighton then conceded two stoppage-time goals. Full automated extraction for all 56 focus-team matches is the next build — these four already explain two of Liverpool's biggest model errors.</p>
 </div>
 <div id="clubKpis" class="kpis" style="margin:8px 0"></div>
@@ -112,13 +128,13 @@ a{color:#9b005d;font-weight:700}.foot{padding:28px 22px 44px;color:#555;line-hei
 <div class="grid">
 <section class="card bell">
 <h2>🔔 The bell curve underneath</h2>
-<p>GW averages fit <strong>N(1.41, 0.26)</strong>: 68% of weeks should land 1.16–1.67, 95% between 0.90–1.92. GW6 (right tail) and GW8 (left tail) are the outliers so far.</p>
+<p>GW averages fit <strong>N(1.44, 0.26)</strong> (GW1–12 refit): 68% of weeks should land 1.18–1.70. GW6/GW8 remain the outliers.</p>
 <div style="height:340px"><canvas id="bell"></canvas></div>
 </section>
 <section class="card">
 <h2>💡 In short</h2>
 <ul>
-<li>Most weeks sit near <strong>1.41 xG/team</strong> — tails (GW6, GW8) make headlines, not trends.</li>
+<li>Most weeks sit near <strong>1.44 xG/team</strong> — tails (GW6, GW8) make headlines, not trends.</li>
 <li>League Scored = Conceded, always. Clubs move along the curve; the league mirror doesn't.</li>
 <li>Projections are distributions, not scores: expect most weeks inside the pink band.</li>
 <li>Finishing streaks (Chelsea +6.3 over xG, Forest −7.9 after GW11) usually regress.</li>
@@ -128,56 +144,56 @@ a{color:#9b005d;font-weight:700}.foot{padding:28px 22px 44px;color:#555;line-hei
 
 <section class="card">
 <h2>🗂️ Data table — GW1–38</h2>
-<p><span class="pill">ACTUAL</span> GW1–11: goals are exact (FBref); xG is a transparent calibrated estimate (Methodology). <span class="pill">PROJECTED</span> GW12–38: centre = μ, bands widen with horizon. xG Conceded (league) equals xG Scored (league) by the mirror identity explained above.</p>
+<p><span class="pill">ACTUAL</span> GW1–12: goals are exact (FBref); xG is a transparent calibrated estimate (Methodology). <span class="pill">PROJECTED</span> GW13–38: centre = μ, bands widen with horizon. xG Conceded (league) equals xG Scored (league) by the mirror identity explained above.</p>
 <div class="scroll"><table id="tbl"><thead><tr><th>GW</th><th>Dates (2026–27)</th><th>Status</th><th>Goals / match (actual)</th><th>xG Scored / team-match</th><th>xG Conceded / team-match</th><th>Fourier smoothed / projected</th><th>Residual (actual − Fourier)</th><th>68% band</th><th>95% band</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section class="card">
 <h2>🧪 Method &amp; sources (short)</h2>
 <ul>
-<li><strong>Actuals:</strong> 110 scorelines, FBref (303 goals). GW xG est. = goals × 1.025 (calibrated to Squawka/Opta season xG 310.69; GW11 check −5.8%). FBref lost its Opta feed Jan 2026; Understat offline since 2 Nov 2026 — hence the labelled estimate.</li>
+<li><strong>Actuals:</strong> 120 scorelines (336 goals). GW12: AS/FPL results; match xG expected-goals.com/Squawka where published, goals-proxy estimate elsewhere. GW xG est. = goals × 1.025 (calibrated to Squawka/Opta season xG 310.69; GW11 check −5.8%). FBref lost its Opta feed Jan 2026; Understat offline since 2 Nov 2026 — hence the labelled estimate.</li>
 <li><strong>Models:</strong> (1) Normal projection μ=1.41, σ=0.26, widening bands. (2) Fourier low-pass + ridge seasonal wave. (3) <strong>Binary logistic regression</strong> (one-vs-rest W, D, L + Over 2.5 + BTTS), gradient-descent fit on the 110 matches using only pre-match (prior-week) strengths; probabilities shown per club-week, accuracy reported in the club panel. Poisson still gives likely score &amp; xPts.</li>
 <li><strong>Backtest:</strong> expanding window, prior weeks only, 4-match prior shrinkage. Future predictions get each club's backtest-bias correction (×0.85–1.18, shrunk 50%).</li>
 <li><strong>Sources:</strong> <a href="https://fbref.com/en/comps/9/schedule/Premier-League-Scores-and-Fixtures">FBref fixtures</a> · <a href="https://www.squawka.com/en/features/premier-league-xg-table/">Squawka/Opta xG</a> · <a href="https://www.bbc.co.uk/sport/football/premier-league/table">BBC table</a> · <a href="https://www.bbc.com/sport/football/live/cm62pqqw6d29t">BBC live text</a> · <a href="https://www.theguardian.com/football/series/premier-league-live">Guardian MBM</a> · <a href="https://footly.co.uk/gameweek/">Footly calendar</a> · <a href="https://www.nbcsports.com/soccer/news/premier-league-schedule-for-2026-27-season-released">NBC fixtures</a> · <a href="https://www.kaggle.com/datasets/secareanualin/football-events">Kaggle Football Events</a></li>
-<li><em>Built 26 Nov 2026 (America/Toronto). Estimates ±~0.2 xG. Not betting advice.</em></li>
+<li><em>Updated 29 Nov 2026 after GW12 (America/Toronto). Estimates ±~0.2 xG. Not betting advice.</em></li>
 </ul>
 </section>
 </main>
 <footer class="foot"><div class="wrap">Premier League purple (#37003C) theme · Chart.js via CDN · Single-file app — open <code>index.html</code>, no build step. Data as cited above.</div></footer>
 
 <script>
-const MU=1.412, SD=0.257, CAL=310.69/303;
+const MU=1.436, SD=0.258, CAL=310.69/303; // MU/SD refit GW1-12 (336 goals, xG-calibrated)
 // gw, label, dates, goalsPerMatch (null=proj), homeGoals, awayGoals
 const actual=[
-[1,"21–24 Aug 2026",3.00,22,8],[2,"28–31 Aug 2026",3.20,15,17],[3,"4–6 Sep 2026",2.30,11,12],[4,"12–14 Sep 2026",2.90,11,18],[5,"18–20 Sep 2026",2.70,17,10],[6,"10–12 Oct 2026",3.60,21,15],[7,"17–19 Oct 2026",2.60,16,10],[8,"23–25 Oct 2026",1.90,8,11],[9,"31 Oct–2 Nov 2026",2.10,14,7],[10,"6–8 Nov 2026",3.00,18,12],[11,"21–23 Nov 2026",3.00,21,9]];
-const projDates=["27–29 Nov 2026","1–3 Dec 2026","5–6 Dec 2026","12 Dec 2026*","19 Dec 2026*","26 Dec 2026*","30 Dec 2026*","2 Jan 2027*","6 Jan 2027*","16 Jan 2027*","23 Jan 2027*","30 Jan 2027*","6 Feb 2027*","10 Feb 2027*","20 Feb 2027*","27 Feb 2027*","3 Mar 2027*","13 Mar 2027*","20 Mar 2027*","10 Apr 2027*","17 Apr 2027*","24 Apr 2027*","1 May 2027*","8 May 2027*","15 May 2027*","23 May 2027*","30 May 2027*"];
+[1,"21–24 Aug 2026",3.00,22,8],[2,"28–31 Aug 2026",3.20,15,17],[3,"4–6 Sep 2026",2.30,11,12],[4,"12–14 Sep 2026",2.90,11,18],[5,"18–20 Sep 2026",2.70,17,10],[6,"10–12 Oct 2026",3.60,21,15],[7,"17–19 Oct 2026",2.60,16,10],[8,"23–25 Oct 2026",1.90,8,11],[9,"31 Oct–2 Nov 2026",2.10,14,7],[10,"6–8 Nov 2026",3.00,18,12],[11,"21–23 Nov 2026",3.00,21,9],[12,"27–29 Nov 2026",3.30,14,19]];
+const projDates=["1–3 Dec 2026","5–6 Dec 2026","12 Dec 2026*","19 Dec 2026*","26 Dec 2026*","30 Dec 2026*","2 Jan 2027*","6 Jan 2027*","16 Jan 2027*","23 Jan 2027*","30 Jan 2027*","6 Feb 2027*","10 Feb 2027*","20 Feb 2027*","27 Feb 2027*","3 Mar 2027*","13 Mar 2027*","20 Mar 2027*","10 Apr 2027*","17 Apr 2027*","24 Apr 2027*","1 May 2027*","8 May 2027*","15 May 2027*","23 May 2027*","30 May 2027*"];
 const labels=[],dateMap={},scored=[],conceded=[],homeS=[],awayS=[],proj=[],b68u=[],b68l=[],b95u=[],b95l=[];
 for(let gw=1;gw<=38;gw++){
  labels.push("GW"+gw);
- if(gw<=11){const a=actual[gw-1];dateMap[gw]=a[1];const v=a[2]/2*CAL;scored.push(+v.toFixed(3));conceded.push(+v.toFixed(3));homeS.push(+(a[3]/10*CAL).toFixed(2));awayS.push(+(a[4]/10*CAL).toFixed(2));proj.push(gw===11?+v.toFixed(3):null);b68u.push(null);b68l.push(null);b95u.push(null);b95l.push(null);}
- else{dateMap[gw]=projDates[gw-12]+" (Projected)";scored.push(null);conceded.push(null);homeS.push(null);awayS.push(null);proj.push(MU);const h=gw-11,s=SD*Math.sqrt(1+h/11);b68u.push(+(MU+s).toFixed(3));b68l.push(+(MU-s).toFixed(3));b95u.push(+(MU+1.96*s).toFixed(3));b95l.push(+Math.max(0,MU-1.96*s).toFixed(3));}
+ if(gw<=12){const a=actual[gw-1];dateMap[gw]=a[1];const v=a[2]/2*CAL;scored.push(+v.toFixed(3));conceded.push(+v.toFixed(3));homeS.push(+(a[3]/10*CAL).toFixed(2));awayS.push(+(a[4]/10*CAL).toFixed(2));proj.push(gw===12?+v.toFixed(3):null);b68u.push(null);b68l.push(null);b95u.push(null);b95l.push(null);}
+ else{dateMap[gw]=projDates[gw-13]+" (Projected)";scored.push(null);conceded.push(null);homeS.push(null);awayS.push(null);proj.push(MU);const h=gw-12,s=SD*Math.sqrt(1+h/12);b68u.push(+(MU+s).toFixed(3));b68l.push(+(MU-s).toFixed(3));b95u.push(+(MU+1.96*s).toFixed(3));b95l.push(+Math.max(0,MU-1.96*s).toFixed(3));}
 }
 // bridge bands at GW11
-b68u[10]=+(scored[10]); b68l[10]=+(scored[10]); b95u[10]=+(scored[10]); b95l[10]=+(scored[10]);
+b68u[11]=+(scored[11]); b68l[11]=+(scored[11]); b95u[11]=+(scored[11]); b95l[11]=+(scored[11]);
 // Fourier: DFT low-pass (k<=2) smoothed GW1-11; ridge (lambda=5) seasonal harmonic P=38/19 projected GW12-38
-const FOUR_SMOOTH=[1.656,1.439,1.290,1.391,1.599,1.618,1.366,1.085,1.079,1.364,1.647];
-const FOUR_PROJ=[1.392,1.408,1.425,1.442,1.456,1.468,1.475,1.477,1.474,1.466,1.455,1.442,1.429,1.418,1.409,1.404,1.404,1.409,1.419,1.432,1.447,1.463,1.477,1.489,1.496,1.498,1.494];
-const fourSmoothFull=labels.map((_,i)=>i<11?FOUR_SMOOTH[i]:(i===11?FOUR_SMOOTH[10]:null));
-const fourProjFull=labels.map((_,i)=>i<11?null:FOUR_PROJ[i-11]); fourProjFull[10]=FOUR_SMOOTH[10];
+const FOUR_SMOOTH=[1.621,1.403,1.319,1.432,1.587,1.576,1.362,1.126,1.099,1.328,1.626,1.748];
+const FOUR_PROJ=[1.495,1.518,1.537,1.550,1.556,1.554,1.546,1.532,1.513,1.493,1.473,1.456,1.444,1.437,1.437,1.444,1.456,1.473,1.491,1.510,1.526,1.538,1.543,1.543,1.535,1.520];
+const fourSmoothFull=labels.map((_,i)=>i<12?FOUR_SMOOTH[i]:(i===12?FOUR_SMOOTH[11]:null));
+const fourProjFull=labels.map((_,i)=>i<12?null:FOUR_PROJ[i-12]); fourProjFull[11]=FOUR_SMOOTH[11];
 const tip={callbacks:{title:i=>labels[i[0].dataIndex]+" · "+dateMap[i[0].dataIndex],label:c=>" "+c.dataset.label+": "+(c.parsed.y==null?"—":c.parsed.y.toFixed(2)+" xG / team-match")}};
 new Chart(document.getElementById('main'),{type:'line',data:{labels,datasets:[
  {label:'95% projection band (upper)',data:b95u,borderColor:'rgba(255,40,130,0)',backgroundColor:'rgba(255,40,130,.10)',fill:false,pointRadius:0},
  {label:'95% band',data:b95l,borderColor:'rgba(255,40,130,0)',backgroundColor:'rgba(255,40,130,.10)',fill:'-1',pointRadius:0},
  {label:'68% projection band (upper)',data:b68u,borderColor:'rgba(255,40,130,0)',backgroundColor:'rgba(255,40,130,.22)',fill:false,pointRadius:0},
  {label:'68% band',data:b68l,borderColor:'rgba(255,40,130,0)',backgroundColor:'rgba(255,40,130,.22)',fill:'-1',pointRadius:0},
- {label:'xG Scored — league avg (Actual GW1–11, est.)',data:scored,borderColor:'#37003c',backgroundColor:'#37003c',borderWidth:3,pointRadius:4,tension:.25},
+ {label:'xG Scored — league avg (Actual GW1–12, est.)',data:scored,borderColor:'#37003c',backgroundColor:'#37003c',borderWidth:3,pointRadius:4,tension:.25},
  {label:'xG Conceded — league avg (mirror: overlaps Scored)',data:conceded,borderColor:'#00b8a9',borderWidth:2,borderDash:[6,5],pointRadius:0,tension:.25},
  {label:'Projected mean xG (GW12–38)',data:proj,borderColor:'#ff2882',backgroundColor:'#ff2882',borderWidth:3,borderDash:[8,5],pointRadius:3,tension:0},
  {label:'Home xG Scored (= Away xG Conceded), est.',data:homeS,borderColor:'#b266ff',borderWidth:1.5,pointRadius:2,tension:.25},
  {label:'Away xG Scored (= Home xG Conceded), est.',data:awayS,borderColor:'#04a5c0',borderWidth:1.5,pointRadius:2,tension:.25},
- {label:'Fourier smoothed (GW1–11, low-pass k≤2)',data:fourSmoothFull,borderColor:'#e69f00',backgroundColor:'#e69f00',borderWidth:3,pointRadius:3,tension:.35},
- {label:'Fourier projection (GW12–38, ridge seasonal wave)',data:fourProjFull,borderColor:'#e69f00',backgroundColor:'#e69f00',borderWidth:2.5,borderDash:[4,3],pointRadius:2,tension:.35},
-]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},tooltip:tip,title:{display:true,text:'xG scored & conceded per team-match — Actual (GW1–11) vs Projected (GW12–38)',font:{size:15,weight:'bold'}}},scales:{x:{title:{display:true,text:'Gameweek (Games 1–38) — GW1–11 actual dates · GW12–38 projected dates on hover'},grid:{color:c=>c.tick&&c.tick.value===10?'#ff2882':'#eee'},ticks:{maxRotation:45}},y:{title:{display:true,text:'xG per team, per match'},suggestedMin:0.4,suggestedMax:2.4}}}});
+ {label:'Fourier smoothed (GW1–12, low-pass k≤2)',data:fourSmoothFull,borderColor:'#e69f00',backgroundColor:'#e69f00',borderWidth:3,pointRadius:3,tension:.35},
+ {label:'Fourier projection (GW13–38, ridge seasonal wave)',data:fourProjFull,borderColor:'#e69f00',backgroundColor:'#e69f00',borderWidth:2.5,borderDash:[4,3],pointRadius:2,tension:.35},
+]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},tooltip:tip,title:{display:true,text:'xG scored & conceded per team-match — Actual (GW1–12) vs Projected (GW13–38)',font:{size:15,weight:'bold'}}},scales:{x:{title:{display:true,text:'Gameweek (Games 1–38) — GW1–12 actual dates · GW13–38 projected dates on hover'},grid:{color:c=>c.tick&&c.tick.value===10?'#ff2882':'#eee'},ticks:{maxRotation:45}},y:{title:{display:true,text:'xG per team, per match'},suggestedMin:0.4,suggestedMax:2.4}}}});
 // bell
 function pdf(x){return Math.exp(-0.5*((x-MU)/SD)**2)/(SD*Math.sqrt(2*Math.PI))}
 const xs=[],all=[],in68=[],in95=[];
@@ -190,26 +206,27 @@ new Chart(document.getElementById('bell'),{type:'line',data:{labels:xs,datasets:
 // ---- Club filter & weekly predictions ----
 // code: [name, league pts after GW11, goals for, goals against, Opta xG For (11 GW), Opta xG Against] - Squawka/Opta + BBC
 const CLUBS={
-ARS:["Arsenal",28,17,7,16.61,10.71],AVL:["Aston Villa",14,14,17,14.41,18.33],BOU:["Bournemouth",18,18,14,18.37,11.88],BRE:["Brentford",17,20,11,16.17,14.88],BHA:["Brighton & Hove Albion",22,26,9,20.56,14.78],CHE:["Chelsea",16,20,20,13.74,17.30],COV:["Coventry City",12,13,21,11.16,16.65],CRY:["Crystal Palace",7,12,27,15.58,22.34],EVE:["Everton",16,12,14,14.09,16.07],FUL:["Fulham",11,11,13,14.52,15.02],HUL:["Hull City",14,13,11,11.01,16.78],IPS:["Ipswich Town",11,15,22,12.08,19.28],LEE:["Leeds United",17,14,9,16.39,12.73],LIV:["Liverpool",21,18,10,18.58,13.69],MCI:["Manchester City",22,22,14,19.66,11.75],MUN:["Manchester United",8,14,23,17.04,19.75],NEW:["Newcastle United",13,15,18,13.11,17.73],NFO:["Nottingham Forest",9,9,15,16.91,12.88],SUN:["Sunderland",9,8,17,15.25,15.11],TOT:["Tottenham Hotspur",15,12,11,15.45,13.03]};
+ARS:["Arsenal",29,19,9,18.62,11.66],AVL:["Aston Villa",15,16,19,16.62,19.16],BOU:["Bournemouth",21,20,15,20.37,12.88],BRE:["Brentford",20,24,11,18.60,17.31],BHA:["Brighton & Hove Albion",22,26,10,20.56,15.78],CHE:["Chelsea",16,22,23,14.93,17.87],COV:["Coventry City",12,13,24,11.72,19.47],CRY:["Crystal Palace",7,14,30,17.58,25.34],EVE:["Everton",17,13,15,15.09,17.07],FUL:["Fulham",11,12,15,15.52,17.02],HUL:["Hull City",17,16,13,14.01,18.78],IPS:["Ipswich Town",12,17,24,12.91,21.49],LEE:["Leeds United",20,17,9,19.21,13.29],LIV:["Liverpool",22,19,11,19.58,14.69],MCI:["Manchester City",23,24,16,20.61,13.76],MUN:["Manchester United",8,14,27,19.47,22.18],NEW:["Newcastle United",16,16,18,14.11,17.73],NFO:["Nottingham Forest",12,12,17,17.48,14.07],SUN:["Sunderland",9,8,19,15.25,17.11],TOT:["Tottenham Hotspur",18,14,11,17.45,13.03]};
 // GW12-38 fixtures, HOME-AWAY per match (NBC / Premier League published calendar)
-const FIX=["NFO-CHE,LEE-COV,MUN-BRE,IPS-AVL,EVE-LIV,BHA-NEW,CRY-HUL,SUN-TOT,FUL-BOU,ARS-MCI","COV-IPS,CHE-CRY,HUL-NFO,LIV-SUN,MCI-LEE,BOU-BHA,AVL-EVE,BRE-ARS,NEW-MUN,TOT-FUL","CHE-LIV,AVL-CRY,BOU-HUL,LEE-IPS,MUN-COV,NFO-BHA,BRE-MCI,EVE-FUL,NEW-SUN,TOT-ARS","FUL-BRE,IPS-NEW,LIV-LEE,MCI-CHE,ARS-BOU,BHA-EVE,SUN-NFO,COV-AVL,CRY-MUN,HUL-TOT","BRE-NEW,BOU-COV,LEE-FUL,MCI-HUL,NFO-EVE,LIV-TOT,BHA-IPS,SUN-CRY,ARS-MUN,CHE-AVL","AVL-LEE,EVE-SUN,FUL-BHA,IPS-BRE,TOT-BOU,HUL-LIV,NEW-MCI,COV-CHE,MUN-NFO,CRY-ARS","HUL-LEE,TOT-BHA,EVE-MCI,COV-BRE,CRY-BOU,FUL-ARS,MUN-SUN,NEW-NFO,AVL-LIV,IPS-CHE","LEE-EVE,BHA-MUN,ARS-IPS,BRE-CRY,LIV-COV,NFO-FUL,SUN-HUL,BOU-AVL,CHE-NEW,MCI-TOT","ARS-BRE,BHA-BOU,EVE-AVL,NFO-HUL,SUN-LIV,CRY-CHE,FUL-TOT,IPS-COV,LEE-MCI,MUN-NEW","BOU-IPS,AVL-MUN,BRE-BHA,CHE-SUN,COV-EVE,HUL-ARS,LIV-CRY,MCI-NFO,NEW-FUL,TOT-LEE","ARS-NEW,BHA-MCI,CRY-TOT,EVE-BRE,FUL-AVL,IPS-HUL,LEE-CHE,MUN-LIV,NFO-BOU,SUN-COV","BOU-FUL,AVL-IPS,BRE-MUN,CHE-NFO,COV-LEE,HUL-CRY,LIV-EVE,MCI-ARS,NEW-BHA,TOT-SUN","ARS-LIV,BHA-HUL,CRY-COV,EVE-NEW,FUL-MCI,IPS-TOT,LEE-BOU,MUN-CHE,NFO-BRE,SUN-AVL","AVL-BOU,COV-LIV,CRY-BRE,EVE-LEE,FUL-NFO,HUL-SUN,IPS-ARS,MUN-BHA,NEW-CHE,TOT-MCI","BOU-CRY,ARS-FUL,BRE-COV,BHA-TOT,CHE-IPS,LEE-AVL,LIV-HUL,MCI-NEW,NFO-MUN,SUN-EVE","AVL-CHE,COV-BOU,CRY-SUN,EVE-NFO,FUL-LEE,HUL-MCI,IPS-BHA,MUN-ARS,NEW-BRE,TOT-LIV","BOU-TOT,ARS-CRY,BRE-IPS,BHA-FUL,CHE-COV,LEE-HUL,LIV-AVL,MCI-EVE,NFO-NEW,SUN-MUN","BOU-NEW,AVL-HUL,CHE-ARS,COV-MCI,CRY-FUL,LEE-BHA,LIV-IPS,MUN-EVE,SUN-BRE,TOT-NFO","ARS-SUN,BRE-BOU,BHA-COV,EVE-TOT,FUL-LIV,HUL-CHE,IPS-CRY,MCI-MUN,NEW-LEE,NFO-AVL","BOU-MCI,AVL-BHA,CHE-FUL,COV-ARS,CRY-EVE,LEE-NFO,LIV-NEW,MUN-HUL,SUN-IPS,TOT-BRE","ARS-AVL,BRE-LEE,BHA-CHE,EVE-BOU,FUL-SUN,HUL-COV,IPS-MUN,MCI-CRY,NEW-TOT,NFO-LIV","BOU-ARS,AVL-COV,BRE-FUL,CHE-MCI,EVE-BHA,LEE-LIV,MUN-CRY,NEW-IPS,NFO-SUN,TOT-HUL","ARS-TOT,BHA-NFO,COV-MUN,CRY-AVL,FUL-EVE,HUL-BOU,IPS-LEE,LIV-CHE,MCI-BRE,SUN-NEW","BOU-MUN,BRE-AVL,BHA-SUN,EVE-HUL,FUL-IPS,LEE-ARS,MCI-LIV,NEW-COV,NFO-CRY,TOT-CHE","ARS-NFO,AVL-NEW,CHE-EVE,COV-TOT,CRY-BHA,HUL-FUL,IPS-MCI,LIV-BRE,MUN-LEE,SUN-BOU","BOU-CHE,BRE-HUL,BHA-LIV,EVE-ARS,FUL-COV,LEE-SUN,MCI-AVL,NEW-CRY,NFO-IPS,TOT-MUN","ARS-BHA,AVL-TOT,CHE-BRE,COV-NFO,CRY-LEE,HUL-NEW,IPS-EVE,LIV-BOU,MUN-FUL,SUN-MCI"];
+const FIX=["COV-IPS,CHE-CRY,HUL-NFO,LIV-SUN,MCI-LEE,BOU-BHA,AVL-EVE,BRE-ARS,NEW-MUN,TOT-FUL","CHE-LIV,AVL-CRY,BOU-HUL,LEE-IPS,MUN-COV,NFO-BHA,BRE-MCI,EVE-FUL,NEW-SUN,TOT-ARS","FUL-BRE,IPS-NEW,LIV-LEE,MCI-CHE,ARS-BOU,BHA-EVE,SUN-NFO,COV-AVL,CRY-MUN,HUL-TOT","BRE-NEW,BOU-COV,LEE-FUL,MCI-HUL,NFO-EVE,LIV-TOT,BHA-IPS,SUN-CRY,ARS-MUN,CHE-AVL","AVL-LEE,EVE-SUN,FUL-BHA,IPS-BRE,TOT-BOU,HUL-LIV,NEW-MCI,COV-CHE,MUN-NFO,CRY-ARS","HUL-LEE,TOT-BHA,EVE-MCI,COV-BRE,CRY-BOU,FUL-ARS,MUN-SUN,NEW-NFO,AVL-LIV,IPS-CHE","LEE-EVE,BHA-MUN,ARS-IPS,BRE-CRY,LIV-COV,NFO-FUL,SUN-HUL,BOU-AVL,CHE-NEW,MCI-TOT","ARS-BRE,BHA-BOU,EVE-AVL,NFO-HUL,SUN-LIV,CRY-CHE,FUL-TOT,IPS-COV,LEE-MCI,MUN-NEW","BOU-IPS,AVL-MUN,BRE-BHA,CHE-SUN,COV-EVE,HUL-ARS,LIV-CRY,MCI-NFO,NEW-FUL,TOT-LEE","ARS-NEW,BHA-MCI,CRY-TOT,EVE-BRE,FUL-AVL,IPS-HUL,LEE-CHE,MUN-LIV,NFO-BOU,SUN-COV","BOU-FUL,AVL-IPS,BRE-MUN,CHE-NFO,COV-LEE,HUL-CRY,LIV-EVE,MCI-ARS,NEW-BHA,TOT-SUN","ARS-LIV,BHA-HUL,CRY-COV,EVE-NEW,FUL-MCI,IPS-TOT,LEE-BOU,MUN-CHE,NFO-BRE,SUN-AVL","AVL-BOU,COV-LIV,CRY-BRE,EVE-LEE,FUL-NFO,HUL-SUN,IPS-ARS,MUN-BHA,NEW-CHE,TOT-MCI","BOU-CRY,ARS-FUL,BRE-COV,BHA-TOT,CHE-IPS,LEE-AVL,LIV-HUL,MCI-NEW,NFO-MUN,SUN-EVE","AVL-CHE,COV-BOU,CRY-SUN,EVE-NFO,FUL-LEE,HUL-MCI,IPS-BHA,MUN-ARS,NEW-BRE,TOT-LIV","BOU-TOT,ARS-CRY,BRE-IPS,BHA-FUL,CHE-COV,LEE-HUL,LIV-AVL,MCI-EVE,NFO-NEW,SUN-MUN","BOU-NEW,AVL-HUL,CHE-ARS,COV-MCI,CRY-FUL,LEE-BHA,LIV-IPS,MUN-EVE,SUN-BRE,TOT-NFO","ARS-SUN,BRE-BOU,BHA-COV,EVE-TOT,FUL-LIV,HUL-CHE,IPS-CRY,MCI-MUN,NEW-LEE,NFO-AVL","BOU-MCI,AVL-BHA,CHE-FUL,COV-ARS,CRY-EVE,LEE-NFO,LIV-NEW,MUN-HUL,SUN-IPS,TOT-BRE","ARS-AVL,BRE-LEE,BHA-CHE,EVE-BOU,FUL-SUN,HUL-COV,IPS-MUN,MCI-CRY,NEW-TOT,NFO-LIV","BOU-ARS,AVL-COV,BRE-FUL,CHE-MCI,EVE-BHA,LEE-LIV,MUN-CRY,NEW-IPS,NFO-SUN,TOT-HUL","ARS-TOT,BHA-NFO,COV-MUN,CRY-AVL,FUL-EVE,HUL-BOU,IPS-LEE,LIV-CHE,MCI-BRE,SUN-NEW","BOU-MUN,BRE-AVL,BHA-SUN,EVE-HUL,FUL-IPS,LEE-ARS,MCI-LIV,NEW-COV,NFO-CRY,TOT-CHE","ARS-NFO,AVL-NEW,CHE-EVE,COV-TOT,CRY-BHA,HUL-FUL,IPS-MCI,LIV-BRE,MUN-LEE,SUN-BOU","BOU-CHE,BRE-HUL,BHA-LIV,EVE-ARS,FUL-COV,LEE-SUN,MCI-AVL,NEW-CRY,NFO-IPS,TOT-MUN","ARS-BHA,AVL-TOT,CHE-BRE,COV-NFO,CRY-LEE,HUL-NEW,IPS-EVE,LIV-BOU,MUN-FUL,SUN-MCI"];
 // GW1-11 actuals, encoded HOME<hg>-<ag>AWAY (FBref scorelines)
-const PAST=["ARS3-0COV,HUL2-0MUN,IPS2-1SUN,NFO0-1LEE,EVE2-0CRY,BRE3-0TOT,MCI2-1BOU,BHA4-0AVL,NEW2-2LIV,FUL2-3CHE","CRY1-4MCI,LIV2-2NFO,COV0-1HUL,BOU1-1EVE,TOT0-2NEW,CHE4-3BHA,SUN1-0FUL,LEE1-1BRE,MUN5-2IPS,AVL0-1ARS","IPS0-2LIV,NEW2-2BOU,NFO0-0TOT,FUL2-3CRY,BRE1-1SUN,MCI1-0COV,BHA1-1LEE,HUL0-0AVL,EVE2-2MUN,ARS2-1CHE","BOU2-2BRE,AVL1-2NFO,CHE2-2HUL,CRY2-3IPS,LIV0-0FUL,TOT0-0EVE,SUN0-2ARS,COV0-5BHA,MUN0-1MCI,LEE4-1NEW","BRE3-0CHE,TOT2-3AVL,BHA3-0ARS,EVE1-0IPS,NEW2-1HUL,NFO0-1COV,MCI5-3SUN,LEE0-0CRY,BOU0-1LIV,FUL1-1MUN","ARS2-1LEE,AVL2-2BRE,CHE5-1BOU,IPS2-1FUL,SUN0-2BHA,MUN1-1TOT,CRY3-1NFO,HUL2-2EVE,LIV0-3MCI,COV4-1NEW","EVE0-2CHE,BRE1-2LIV,FUL1-0HUL,MCI3-2IPS,NEW0-1AVL,BOU2-0SUN,BHA5-0CRY,LEE1-1MUN,NFO0-1ARS,TOT3-1COV","IPS1-1NFO,AVL2-1MCI,ARS2-0EVE,COV0-1FUL,CHE0-2TOT,CRY0-2NEW,HUL1-1BRE,LIV2-0BHA,MUN0-3BOU,SUN0-0LEE","CHE2-0MUN,BOU2-0LEE,BRE2-0NFO,COV3-1SUN,HUL2-2IPS,MCI0-1BHA,TOT2-0CRY,AVL1-1FUL,LIV0-1ARS,NEW0-1EVE","EVE3-1COV,LEE1-0TOT,ARS1-0HUL,FUL1-1NEW,NFO3-1MCI,BHA2-0BRE,CRY1-3LIV,IPS1-2BOU,SUN1-0CHE,MUN4-4AVL","MCI1-1FUL,BOU2-0NFO,AVL0-0SUN,CHE1-4LEE,COV3-2CRY,TOT2-0IPS,NEW2-2ARS,HUL2-0BHA,LIV4-0MUN,BRE4-0EVE"];
+const PAST=["ARS3-0COV,HUL2-0MUN,IPS2-1SUN,NFO0-1LEE,EVE2-0CRY,BRE3-0TOT,MCI2-1BOU,BHA4-0AVL,NEW2-2LIV,FUL2-3CHE","CRY1-4MCI,LIV2-2NFO,COV0-1HUL,BOU1-1EVE,TOT0-2NEW,CHE4-3BHA,SUN1-0FUL,LEE1-1BRE,MUN5-2IPS,AVL0-1ARS","IPS0-2LIV,NEW2-2BOU,NFO0-0TOT,FUL2-3CRY,BRE1-1SUN,MCI1-0COV,BHA1-1LEE,HUL0-0AVL,EVE2-2MUN,ARS2-1CHE","BOU2-2BRE,AVL1-2NFO,CHE2-2HUL,CRY2-3IPS,LIV0-0FUL,TOT0-0EVE,SUN0-2ARS,COV0-5BHA,MUN0-1MCI,LEE4-1NEW","BRE3-0CHE,TOT2-3AVL,BHA3-0ARS,EVE1-0IPS,NEW2-1HUL,NFO0-1COV,MCI5-3SUN,LEE0-0CRY,BOU0-1LIV,FUL1-1MUN","ARS2-1LEE,AVL2-2BRE,CHE5-1BOU,IPS2-1FUL,SUN0-2BHA,MUN1-1TOT,CRY3-1NFO,HUL2-2EVE,LIV0-3MCI,COV4-1NEW","EVE0-2CHE,BRE1-2LIV,FUL1-0HUL,MCI3-2IPS,NEW0-1AVL,BOU2-0SUN,BHA5-0CRY,LEE1-1MUN,NFO0-1ARS,TOT3-1COV","IPS1-1NFO,AVL2-1MCI,ARS2-0EVE,COV0-1FUL,CHE0-2TOT,CRY0-2NEW,HUL1-1BRE,LIV2-0BHA,MUN0-3BOU,SUN0-0LEE","CHE2-0MUN,BOU2-0LEE,BRE2-0NFO,COV3-1SUN,HUL2-2IPS,MCI0-1BHA,TOT2-0CRY,AVL1-1FUL,LIV0-1ARS,NEW0-1EVE","EVE3-1COV,LEE1-0TOT,ARS1-0HUL,FUL1-1NEW,NFO3-1MCI,BHA2-0BRE,CRY1-3LIV,IPS1-2BOU,SUN1-0CHE,MUN4-4AVL","MCI1-1FUL,BOU2-0NFO,AVL0-0SUN,CHE1-4LEE,COV3-2CRY,TOT2-0IPS,NEW2-2ARS,HUL2-0BHA,LIV4-0MUN,BRE4-0EVE",
+"NFO3-2CHE,LEE3-0COV,MUN0-4BRE,IPS2-2AVL,EVE1-1LIV,BHA0-1NEW,CRY2-3HUL,SUN0-2TOT,FUL1-2BOU,ARS2-2MCI"];
 function pois(l){const p=[Math.exp(-l)];for(let k=1;k<=10;k++)p.push(p[k-1]*l/k);return p}
 let clubChart=null;
 // Chance creators (Premier League / Football365 after GW11) + availability snapshot 26 Nov 2026. impact = % of team creation lost if out.
 const PLAYERS={
-ARS:[['Ødegaard',24,8,'Fit'],['Rice',null,7,'Fit'],['Saka',null,8,'Out'],['Raya (GK)',null,-7,'Doubt']],
-LIV:[['Wirtz',33,12,'Fit'],['Barcola',null,6,'Fit'],['Gakpo',null,5,'Out']],
-MCI:[['Foden',null,8,'Fit'],['Cherki',null,5,'Fit'],['Doku',null,4,'Fit']],
+ARS:[['Ødegaard',24,8,'Fit'],['Rice',null,7,'Doubt'],['Saka',null,8,'Out'],['Raya (GK)',null,-7,'Fit']],
+LIV:[['Wirtz',33,12,'Fit'],['Barcola',null,6,'Fit'],['Gakpo',null,5,'Doubt']],
+MCI:[['Foden',null,8,'Fit'],['Cherki',null,5,'Doubt'],['Doku',null,4,'Fit'],['Semenyo',null,4,'Doubt']],
 BHA:[['Gross',31,12,'Fit'],['De Cuyper',25,6,'Fit']],
 CHE:[['Palmer',23,10,'Fit']],
-MUN:[['Fernandes',28,11,'Fit'],['Mbeumo',null,4,'Fit'],['Rashford',null,5,'Fit']]};
+MUN:[['Fernandes',28,11,'Doubt'],['Mbeumo',null,4,'Fit'],['Rashford',null,5,'Fit']]};
 const playerStatus={}; Object.values(PLAYERS).flat().forEach(p=>playerStatus[p[0]]=p[3]);
 function creatorPenalty(team){let pen=0;(PLAYERS[team]||[]).forEach(p=>{if(playerStatus[p[0]]==='Out')pen+=Math.max(p[2],0);if(playerStatus[p[0]]==='Doubt')pen+=Math.max(p[2],0)/2});return Math.min(pen,20)/100}
 function keeperPenalty(team){let pen=0;(PLAYERS[team]||[]).forEach(p=>{if(p[2]<0&&playerStatus[p[0]]==='Out')pen=-p[2];if(p[2]<0&&playerStatus[p[0]]==='Doubt')pen=-p[2]/2});return pen/100}
 // Team-specific post-Europe scoring adjustment (goals, additive): 30% of measured GW1-11 effect, away -0.06 / home +0.02, capped
-const TEAM_EURO_RES={ARS:-0.22,MUN:-0.20,LIV:0.18,MCI:0.12,BHA:0.87};
+const TEAM_EURO_RES={ARS:-0.12,MUN:-0.34,LIV:0.08,MCI:0.29,BHA:0.30}; // re-estimated GW1-12: Brighton faded +0.87→+0.30, United worse
 function euroAdj(team,gw,isAway){if(!EUROPE[team]||!EURO_AFTER.has(gw))return 0;const base=TEAM_EURO_RES[team]!==undefined?0.3*TEAM_EURO_RES[team]:-0.05;return Math.max(-0.18,Math.min(0.20,base+(isAway?-0.06:0.02)))}
 // --- User criteria: fortress home, derbies, strong-away discount, Europe fatigue ---
 const FORTRESS=new Set(['ARS','BHA','BOU','BRE','HUL']); // only these get a home boost
@@ -228,7 +245,7 @@ const fatLabel=(team,gw,isAway)=>{const p=fatigue(team,gw,isAway);return p?`Euro
 function logitTrain(X,y,iters=900,lr=0.08){let w=new Array(X[0].length).fill(0);for(let it=0;it<iters;it++){const g=new Array(w.length).fill(0);X.forEach((x,i)=>{const z=x.reduce((s,v,j)=>s+v*w[j],0),p=1/(1+Math.exp(-z));x.forEach((v,j)=>g[j]+=(p-y[i])*v)});w=w.map((v,j)=>v-lr*g[j]/X.length)}return w}
 const logitP=(w,x)=>1/(1+Math.exp(-x.reduce((s,v,j)=>s+v*w[j],0)));
 const MATCHES=[];
-{const LG2=303/220,cum2={};Object.keys(CLUBS).forEach(k=>cum2[k]={gf:0,ga:0,n:0});
+{const LG2=336/240,cum2={};Object.keys(CLUBS).forEach(k=>cum2[k]={gf:0,ga:0,n:0});
  const pr2=k=>{const cu=cum2[k];return{a:((cu.gf+4*LG2)/(cu.n+4))/LG2,d:((cu.ga+4*LG2)/(cu.n+4))/LG2}};
  const parsedPast=PAST.map(gws=>gws.split(',').map(m=>{const mm=m.match(/^([A-Z]{3})(\d+)-(\d+)([A-Z]{3})$/);return{h:mm[1],hg:+mm[2],ag:+mm[3],a:mm[4]}}));
  parsedPast.forEach((matches,gi)=>{const gw=gi+1;matches.forEach(m=>{const ph=pr2(m.h),pa2=pr2(m.a),vm=venueMults(m.h,m.a);MATCHES.push({hx:MU*ph.a*pa2.d*vm[0]*(1-fatigue(m.h,gw,false)),ax:MU*pa2.a*ph.d*vm[1]*(1-fatigue(m.a,gw,true)),hg:m.hg,ag:m.ag})});
@@ -246,13 +263,26 @@ const overProb=(home,my,op)=>logitP(W_O,matchX(home?my:op,home?op:my));
 const bttsProb=(home,my,op)=>logitP(W_B,matchX(home?my:op,home?op:my));
 const MODEL=(()=>{let lw=0,pw=0,ov=0,bt=0;MATCHES.forEach(m=>{const lp=logitProbs(true,m.hx,m.ax),pick=lp.indexOf(Math.max(...lp)),act=m.hg>m.ag?0:m.hg===m.ag?1:2;if(pick===act)lw++;if((m.hx>m.ax?0:m.hx===m.ax?1:2)===act)pw++;if((overProb(true,m.hx,m.ax)>0.5)===(m.hg+m.ag>2))ov++;if((bttsProb(true,m.hx,m.ax)>0.5)===(m.hg>0&&m.ag>0))bt++});
  const maj=(f)=>Math.max(MATCHES.filter(f).length,MATCHES.length-MATCHES.filter(f).length);
- return{wdlAcc:(lw/1.1).toFixed(0),poisAcc:(pw/1.1).toFixed(0),overAcc:(ov/1.1).toFixed(0),bttsAcc:(bt/1.1).toFixed(0),overBase:(maj(m=>m.hg+m.ag>2)/1.1).toFixed(0),bttsBase:(maj(m=>m.hg>0&&m.ag>0)/1.1).toFixed(0),coef:W_W.map(v=>v.toFixed(2)).join(', ')}})();
+ return{wdlAcc:(lw/1.2).toFixed(0),poisAcc:(pw/1.2).toFixed(0),overAcc:(ov/1.2).toFixed(0),bttsAcc:(bt/1.2).toFixed(0),overBase:(maj(m=>m.hg+m.ag>2)/1.2).toFixed(0),bttsBase:(maj(m=>m.hg>0&&m.ag>0)/1.2).toFixed(0),coef:W_W.map(v=>v.toFixed(2)).join(', ')}})();
+const _stateCache={};
+function bounceFrom(st){let b=(st.lastMargin<=-3?0.21:st.lastMargin>=3?-0.13:0); if(st.lastMargin<=-3&&st.prevMargin<=-3)b*=0.4; b+=-0.25*st.lastRes; return Math.max(-0.30,Math.min(0.30,b))}
+function stateFor(code){if(_stateCache[code])return _stateCache[code];
+ const LGs=336/240,cumS={};Object.keys(CLUBS).forEach(k=>cumS[k]={gf:0,ga:0,n:0});
+ const prS=k=>{const cu=cumS[k];return{a:((cu.gf+4*LGs)/(cu.n+4))/LGs,d:((cu.ga+4*LGs)/(cu.n+4))/LGs}};
+ let sPF=0,sAF=0,sPA=0,sAA=0,lastRes=0,lastMargin=0,prevMargin=0;
+ PAST.forEach((gws,gi)=>{const gw=gi+1,parsed=gws.split(',').map(m=>{const mm=m.match(/^([A-Z]{3})(\d+)-(\d+)([A-Z]{3})$/);return{h:mm[1],hg:+mm[2],ag:+mm[3],a:mm[4]}});
+  const my=parsed.find(m=>m.h===code||m.a===code),home=my.h===code,opp=home?my.a:my.h,gf=home?my.hg:my.ag,ga=home?my.ag:my.hg,me=prS(code),op=prS(opp),v=venueMults(my.h,my.a);
+  const pf=MU*me.a*op.d*(home?v[0]:v[1])*(1-fatigue(code,gw,!home)),pa=MU*op.a*me.d*(home?v[1]:v[0])*(1-fatigue(opp,gw,home));
+  sPF+=pf;sAF+=gf;sPA+=pa;sAA+=ga; if(gw===12){lastRes=gf-pf;lastMargin=gf-ga} if(gw===11)prevMargin=gf-ga;
+  parsed.forEach(m=>{cumS[m.h].gf+=m.hg;cumS[m.h].ga+=m.ag;cumS[m.h].n++;cumS[m.a].gf+=m.ag;cumS[m.a].ga+=m.hg;cumS[m.a].n++});});
+ const st={corrF:Math.min(1.18,Math.max(0.85,1+0.5*((sAF/Math.max(sPF,0.01))-1))),corrA:Math.min(1.18,Math.max(0.85,1+0.5*((sAA/Math.max(sPA,0.01))-1))),lastRes,lastMargin,prevMargin};
+ _stateCache[code]=st;return st}
 function renderClub(code){
- const c=CLUBS[code], atk=(c[4]/11)/MU, defW=(c[5]/11)/MU;
+ const c=CLUBS[code], atk=(c[4]/12)/MU, defW=(c[5]/12)/MU;
  document.getElementById('clubSelect').value=code;
  document.getElementById('clubFollowName').textContent=c[0]+' only';
  // --- Backtest GW1-11: expanding-window, prior weeks only (goals-based strengths) ---
- const LG=303/220; // league goals per team-match
+ const LG=336/240; // league goals per team-match GW1-12
  const cum={}; Object.keys(CLUBS).forEach(k=>cum[k]={gf:0,ga:0,n:0});
  const prior=k=>{const cu=cum[k];return{a:((cu.gf+4*LG)/(cu.n+4))/LG,d:((cu.ga+4*LG)/(cu.n+4))/LG}}; // 4-match league-mean prior: stops 1-game samples exploding
  let rows='',labelsC=[],xf=[],xa=[],agf=[],aga=[],hits=0,maeF=0,maeA=0,sumPF=0,sumAF=0,sumPA=0,sumAA=0,bigMiss='',bigErr=-1;
@@ -268,7 +298,7 @@ function renderClub(code){
    if(gf+ga<=1 && pf+pa>3)t.push('Weather / congestion?');
    if(!hit && !t.length)t.push('Check match report');
    return t.length?t.join(' · '):'Normal variance';};
- let lastResF=0,lastMargin=0;
+ let lastResF=0,lastMargin=0,prevMargin=0;
  PAST.forEach((gws,gi)=>{const gw=gi+1; let my=null;
    const parsed=gws.split(',').map(m=>{const mm=m.match(/^([A-Z]{3})(\d+)-(\d+)([A-Z]{3})$/);return{h:mm[1],hg:+mm[2],ag:+mm[3],a:mm[4]}});
    parsed.forEach(m=>{if(m.h===code||m.a===code)my=m});
@@ -279,7 +309,7 @@ function renderClub(code){
    const predO=outcome(pf,pa), actO=outcome(gf,ga), hit=predO===actO; if(hit)hits++;
    const err=(Math.abs(gf-pf)+Math.abs(ga-pa))/2; maeF+=Math.abs(gf-pf); maeA+=Math.abs(ga-pa); sumPF+=pf; sumAF+=gf; sumPA+=pa; sumAA+=ga;
    if(err>bigErr){bigErr=err;bigMiss=`GW${gw} v ${CLUBS[opp][0]} (actual ${gf}–${ga}, pred ${pf.toFixed(1)}–${pa.toFixed(1)})`}
-   if(gw===11){lastResF=gf-pf;lastMargin=gf-ga}
+   if(gw===12){lastResF=gf-pf;lastMargin=gf-ga} if(gw===11){prevMargin=gf-ga}
    labelsC.push('GW'+gw); xf.push(+pf.toFixed(2)); xa.push(+pa.toFixed(2)); agf.push(gf); aga.push(ga);
    rows+=`<tr><td>GW${gw}</td><td>${CLUBS[opp][0]} (${home?'H':'A'})<br><span style="color:#888">${dateMap[gw]}</span></td><td class="act">${gf}–${ga} ${actO}</td><td>${pf.toFixed(2)}–${pa.toFixed(2)}</td><td>Pred: ${predO}</td><td>${gf+ga>2?'Over ✓':''}${''}</td><td>${gf>0&&ga>0?'BTTS ✓':''}</td><td>${Math.round(pf)}–${Math.round(pa)}</td><td>${hit?'✅':'❌'} err ${err.toFixed(1)}</td><td>${tags(gf,ga,pf,pa,hit)}</td></tr>`;
    parsed.forEach(m=>{cum[m.h].gf+=m.hg;cum[m.h].ga+=m.ag;cum[m.h].n++;cum[m.a].gf+=m.ag;cum[m.a].ga+=m.hg;cum[m.a].n++});});
@@ -288,16 +318,18 @@ function renderClub(code){
  const corrA=Math.min(1.18,Math.max(0.85,1+0.5*((sumAA/Math.max(sumPA,0.01))-1)));
  // --- Future GW12-38, corrected ---
  let totXP=0,totXGF=0,totXGA=0;
- FIX.forEach((gws,i)=>{const gw=12+i; let home=false,opp=null;
+ FIX.forEach((gws,i)=>{const gw=13+i; let home=false,opp=null;
    gws.split(',').forEach(m=>{const [h,a]=m.split('-'); if(h===code){home=true;opp=a} if(a===code){home=false;opp=h}});
-   const o=CLUBS[opp], oAtk=(o[4]/11)/MU, oDef=(o[5]/11)/MU, wave=FOUR_PROJ[i]/MU;
+   const o=CLUBS[opp], oAtk=(o[4]/12)/MU, oDef=(o[5]/12)/MU, wave=FOUR_PROJ[i]/MU;
    const vm=venueMults(home?code:opp,home?opp:code);
    const myFat=fatigue(code,gw,!home), opFat=fatigue(opp,gw,home);
    let myXG=MU*atk*corrF*oDef*(home?vm[0]:vm[1])*(1-myFat)*wave, opXG=MU*oAtk*defW*corrA*(home?vm[1]:vm[0])*(1-opFat)*wave;
    const eA=euroAdj(code,gw,!home), eB=euroAdj(opp,gw,home); myXG=Math.max(0.15,myXG+eA); opXG=Math.max(0.15,opXG+eB);
-   let bounce=0; if(gw===12){bounce=(lastMargin<=-3?0.41:lastMargin>=3?-0.12:0)+Math.max(-0.25,Math.min(0.30,-0.35*lastResF)); myXG=Math.max(0.15,myXG+bounce)}
+   const ost=stateFor(opp); opXG*=ost.corrF; // opponent's own scoring-bias correction (both club pages now agree more closely)
+   let bounce=0, oBounce=0; if(gw===13){bounce=bounceFrom({lastRes:lastResF,lastMargin,prevMargin}); oBounce=bounceFrom(ost); myXG=Math.max(0.15,myXG+bounce); opXG=Math.max(0.15,opXG+oBounce)}
    const cPen=creatorPenalty(code), oPen=creatorPenalty(opp), kPen=keeperPenalty(code), okPen=keeperPenalty(opp);
    myXG*= (1-cPen); opXG*= (1-oPen); opXG*= (1+kPen); myXG*= (1+okPen);
+   myXG=Math.min(2.75,myXG); opXG=Math.min(2.75,opXG); // GW12 lesson: adjustments may not stack without limit (Brighton hit 2.94)
    const ph=pois(home?myXG:opXG), pa=pois(home?opXG:myXG);
    let W=0,D=0,best='',bp=-1;
    for(let hg=0;hg<=10;hg++)for(let ag=0;ag<=10;ag++){const p=ph[hg]*pa[ag]; if(hg>ag)W+=p; else if(hg===ag)D+=p; if(p>bp){bp=p;best=hg+'–'+ag}}
@@ -305,49 +337,49 @@ function renderClub(code){
    const winP=home?W:aW, loseP=Math.max(0,1-winP-D), xp=3*winP+D;
    const lp=logitProbs(home,myXG,opXG), ov=overProb(home,myXG,opXG), bt=bttsProb(home,myXG,opXG);
    totXP+=xp; totXGF+=myXG; totXGA+=opXG; labelsC.push('GW'+gw); xf.push(+myXG.toFixed(2)); xa.push(+opXG.toFixed(2)); agf.push(null); aga.push(null);
-   rows+=`<tr><td>GW${gw}</td><td>${CLUBS[opp][0]} (${home?'H':'A'})<br><span style="color:#888">${dateMap[gw].replace(' (Projected)','')}</span></td><td class="proj">—</td><td>${myXG.toFixed(2)}–${opXG.toFixed(2)}</td><td><strong>${(lp[0]*100).toFixed(0)} / ${(lp[1]*100).toFixed(0)} / ${(lp[2]*100).toFixed(0)}</strong><br><span style="color:#888">Poisson ${(winP*100).toFixed(0)}/${(D*100).toFixed(0)}/${(loseP*100).toFixed(0)} · xPts ${xp.toFixed(1)}</span></td><td>${(ov*100).toFixed(0)}%</td><td>${(bt*100).toFixed(0)}%</td><td>${home?best:best.split('–').reverse().join('–')}</td><td>—</td><td>${[vm[2],eA?`Team-Europe ${eA>0?'+':''}${eA.toFixed(2)}`:'',gw===12&&bounce?`Bounce/form ${bounce>0?'+':''}${bounce.toFixed(2)} (from GW11)`:'',cPen?`Creators out −${(cPen*100).toFixed(0)}%`:'',kPen?`Your GK doubt/out: opp +${(kPen*100).toFixed(0)}%`:''].filter(Boolean).join(' · ')||'—'}</td></tr>`;});
+   rows+=`<tr><td>GW${gw}</td><td>${CLUBS[opp][0]} (${home?'H':'A'})<br><span style="color:#888">${dateMap[gw].replace(' (Projected)','')}</span></td><td class="proj">—</td><td>${myXG.toFixed(2)}–${opXG.toFixed(2)}</td><td><strong>${(lp[0]*100).toFixed(0)} / ${(lp[1]*100).toFixed(0)} / ${(lp[2]*100).toFixed(0)}</strong><br><span style="color:#888">Poisson ${(winP*100).toFixed(0)}/${(D*100).toFixed(0)}/${(loseP*100).toFixed(0)} · xPts ${xp.toFixed(1)}</span></td><td>${(ov*100).toFixed(0)}%</td><td>${(bt*100).toFixed(0)}%</td><td>${home?best:best.split('–').reverse().join('–')}</td><td>—</td><td>${[vm[2],eA?`Team-Europe ${eA>0?'+':''}${eA.toFixed(2)}`:'',gw===13&&bounce?`Bounce/form ${bounce>0?'+':''}${bounce.toFixed(2)} (from GW12)`:'',cPen?`Creators out −${(cPen*100).toFixed(0)}%`:'',gw===13&&Math.abs(oBounce)>0.1?`Opp bounce ${oBounce>0?'+':''}${oBounce.toFixed(2)}`:'',kPen?`Your GK doubt/out: opp +${(kPen*100).toFixed(0)}%`:''].filter(Boolean).join(' · ')||'—'}</td></tr>`;});
  document.querySelector('#clubTbl tbody').innerHTML=rows;
  document.getElementById('clubKpis').innerHTML=
-  `<div class="kpi"><b>${c[1]} pts</b><span><strong>${c[0]}</strong> after GW11 · GF ${c[2]} · GA ${c[3]}</span></div>`+
-  `<div class="kpi"><b>${(c[4]/11).toFixed(2)} / ${(c[5]/11).toFixed(2)}</b><span>${c[0]} Opta xG For / Against per match (attack ${atk.toFixed(2)}×, def-weakness ${defW.toFixed(2)}×)</span></div>`+
-  `<div class="kpi"><b>${hits}/11</b><span>Backtest outcome hits for ${c[0]} (prior-weeks-only predictions)</span></div>`+
+  `<div class="kpi"><b>${c[1]} pts</b><span><strong>${c[0]}</strong> after GW12 · GF ${c[2]} · GA ${c[3]}</span></div>`+
+  `<div class="kpi"><b>${(c[4]/12).toFixed(2)} / ${(c[5]/12).toFixed(2)}</b><span>${c[0]} Opta xG For / Against per match (attack ${atk.toFixed(2)}×, def-weakness ${defW.toFixed(2)}×)</span></div>`+
+  `<div class="kpi"><b>${hits}/12</b><span>Backtest outcome hits for ${c[0]} (prior-weeks-only predictions)</span></div>`+
   `<div class="kpi"><b>×${corrF.toFixed(2)} / ×${corrA.toFixed(2)}</b><span>Learning correction applied to future xG For / Against from backtest bias</span></div>`+
-  `<div class="kpi"><b>${totXP.toFixed(1)}</b><span>Projected expected points GW12–38 · xG ${totXGF.toFixed(1)} for / ${totXGA.toFixed(1)} against</span></div>`;
+  `<div class="kpi"><b>${totXP.toFixed(1)}</b><span>Projected expected points GW13–38 · xG ${totXGF.toFixed(1)} for / ${totXGA.toFixed(1)} against</span></div>`;
  document.getElementById('clubBacktest').innerHTML=
-  `<div class="kpi"><b>${(maeF/11).toFixed(2)}</b><span>Backtest mean abs. error — goals scored vs predicted (per match)</span></div>`+
-  `<div class="kpi"><b>${(maeA/11).toFixed(2)}</b><span>Backtest mean abs. error — goals conceded vs predicted</span></div>`+
+  `<div class="kpi"><b>${(maeF/12).toFixed(2)}</b><span>Backtest mean abs. error — goals scored vs predicted (per match)</span></div>`+
+  `<div class="kpi"><b>${(maeA/12).toFixed(2)}</b><span>Backtest mean abs. error — goals conceded vs predicted</span></div>`+
   `<div class="kpi"><b style="font-size:18px">${bigMiss}</b><span>Biggest single miss — start the VAR / weather / red-card / injury check here</span></div>`;
  document.getElementById('modelCards').innerHTML=
-  `<div class="kpi"><b>${MODEL.wdlAcc}%</b><span><strong>1 · W/D/L</strong> — logistic top-pick accuracy on GW1–11 (Poisson: ${MODEL.poisAcc}%). GW12–38 rows show logistic % with Poisson underneath.</span></div>`+
-  `<div class="kpi"><b>${MODEL.overAcc}%</b><span><strong>2 · Over/Under 2.5 goals</strong> — logistic accuracy GW1–11 (always-majority baseline: ${MODEL.overBase}%).</span></div>`+
-  `<div class="kpi"><b>${MODEL.bttsAcc}%</b><span><strong>3 · Both Teams To Score</strong> — logistic accuracy GW1–11 (baseline: ${MODEL.bttsBase}%). Likely score &amp; xPts still from Poisson.</span></div>`+
-  `<div class="kpi"><b style="font-size:15px">β: ${MODEL.coef}</b><span>Logistic W-model weights [bias, home, supremacy, total, own xG]. Fit on 110 matches, pre-match strengths only. Small data — treat % as leanings, not certainties.</span></div>`;
+  `<div class="kpi"><b>${MODEL.wdlAcc}%</b><span><strong>1 · W/D/L</strong> — logistic top-pick accuracy on GW1–12 (Poisson: ${MODEL.poisAcc}%). GW13–38 rows show logistic % with Poisson underneath.</span></div>`+
+  `<div class="kpi"><b>${MODEL.overAcc}%</b><span><strong>2 · Over/Under 2.5 goals</strong> — logistic accuracy GW1–12 (always-majority baseline: ${MODEL.overBase}%).</span></div>`+
+  `<div class="kpi"><b>${MODEL.bttsAcc}%</b><span><strong>3 · Both Teams To Score</strong> — logistic accuracy GW1–12 (baseline: ${MODEL.bttsBase}%). Likely score &amp; xPts still from Poisson.</span></div>`+
+  `<div class="kpi"><b style="font-size:15px">β: ${MODEL.coef}</b><span>Logistic W-model weights [bias, home, supremacy, total, own xG]. Fit on 120 matches, pre-match strengths only. Small data — treat % as leanings, not certainties.</span></div>`;
  document.getElementById('clubNote').textContent=`After each week: add the result, check its short tag in the report, refit. Small error (<0.8) = luck. Probabilities are leanings — a 60% shot still fails 4 in 10.`;
  if(clubChart)clubChart.destroy();
  clubChart=new Chart(document.getElementById('clubChart'),{data:{labels:labelsC,datasets:[
-  {type:'bar',label:c[0]+' — actual goals For (GW1–11)',data:agf,backgroundColor:'rgba(55,0,60,.75)'},
-  {type:'bar',label:c[0]+' — actual goals Against (GW1–11)',data:aga,backgroundColor:'rgba(255,40,130,.55)'},
-  {type:'line',label:c[0]+' — predicted xG For (backtest GW1–11, then GW12–38)',data:xf,borderColor:'#e69f00',backgroundColor:'#e69f00',borderWidth:3,pointRadius:2,tension:.3},
+  {type:'bar',label:c[0]+' — actual goals For (GW1–12)',data:agf,backgroundColor:'rgba(55,0,60,.75)'},
+  {type:'bar',label:c[0]+' — actual goals Against (GW1–12)',data:aga,backgroundColor:'rgba(255,40,130,.55)'},
+  {type:'line',label:c[0]+' — predicted xG For (backtest GW1–12, then GW13–38)',data:xf,borderColor:'#e69f00',backgroundColor:'#e69f00',borderWidth:3,pointRadius:2,tension:.3},
   {type:'line',label:c[0]+' — predicted xG Against',data:xa,borderColor:'#04a5c0',backgroundColor:'#04a5c0',borderWidth:3,pointRadius:2,tension:.3}]},
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},title:{display:true,text:c[0]+' — GW1–38: actual goals (bars) vs predicted xG (lines)'}},scales:{y:{title:{display:true,text:'Goals / predicted xG'},suggestedMin:0,suggestedMax:5}}}});
  try{localStorage.setItem('plxg-club',code)}catch(e){}
  // --- Focus-six detail: chances created, conversion, Europe travel, next-game prep (commentary-researched) ---
  const FOCUS=['LIV','ARS','MCI','BHA','CHE','MUN'];
  const FOCUS_NOTES={
- ARS:{eur:'UCL',travel:'Away trips already: Napoli, Bayern Munich, Slavia Prague',next:'GW12: Man City (H, Sun) — Dortmund at home Tue 24 Nov, no travel, one more rest day than City',prep:'Prep edge: slight + (home Europe, extra day)'},
- MCI:{eur:'UCL',travel:'Barcelona away 8 Dec & Lens away 20 Jan ahead',next:'GW12: Arsenal (A, Sun) — Napoli at home Wed 25 Nov, one day less rest, then travel to London',prep:'Prep edge: slight − (shorter week than Arsenal)'},
- BHA:{eur:'UECL (Thu)',travel:'Jablonec (Czechia) 22 Oct, Getafe (Spain) 5 Nov, Panathinaikos (Athens) 17 Dec',next:'GW12: Newcastle (A, Sun) — Craiova at home Thu 26 Nov (won 4–0), then the long trip north',prep:'Prep edge: − (Thu game + long away travel)'},
- CHE:{eur:'No Europe',travel:'No European travel — full training weeks at Cobham (Alonso: “seven days to prepare”)',next:'GW12: Nottm Forest (A, Fri) — freshest squad in the six, but 26 players already used and 5W–1D–5L despite the rest',prep:'Prep edge: + on rest, ✗ not yet converting it into results'},
- MUN:{eur:'UCL',travel:'Sporting away (Lisbon) Wed 25 Nov this week',next:'GW12: Brentford (H, Sat) — shortest turnaround of the six: Lisbon Wed night → home Sat, ~2,500 km round trip',prep:'Prep edge: −− (shortest rest + travel, even at home)'},
- LIV:{eur:'UCL',travel:'Club Brugge away Wed 25 Nov (won 3–0); Istanbul (Fenerbahce loss) earlier',next:'GW12: Everton (A, derby, Sun 12:00) — Brugge Wed → derby Sun noon; Gakpo (soleus) & Gravenberch (pain) out per BBC/team news',prep:'Prep edge: −− (travel + derby + key injuries)'}};
+ ARS:{eur:'UCL',travel:'GW12: drew 2–2 with City (xG 2.01–0.95 for Arsenal) without Saka/Zubimendi',next:'GW13: Brentford (A, Wed) — Rice doubt (dead leg, missed City); Raya fit',prep:'Prep edge: − if Rice stays out'},
+ MCI:{eur:'UCL',travel:'GW12: 2–2 at Arsenal; Cherki absent, Foden benched',next:'GW13: Leeds (H, Wed) — Semenyo due back 2 Dec (doubt); Leeds missing Bogle (ban)',prep:'Prep edge: + (home)'},
+ BHA:{eur:'UECL (Thu)',travel:'GW12: lost 0–1 home to Newcastle (8\' pen) — 25 shots, first home defeat',next:'GW13: Bournemouth (A, Wed) — Costinha back; Boscagli banned; Vuskovic doubt; Dunk injured',prep:'Prep edge: − (defensive absences)'},
+ CHE:{eur:'No Europe',travel:'GW12: lost 3–2 at Forest despite xG 1.19–0.57 — third straight defeat',next:'GW13: Crystal Palace (H, Wed) — Joao Pedro & Lacroix out, returns unknown',prep:'Prep edge: rest +, finishing/defending ✗'},
+ MUN:{eur:'UCL',travel:'GW12: lost 0–4 home to Brentford with xG 2.43–2.43 — finishing + GK errors, no red',next:'GW13: Newcastle (A, Wed) — Maguire banned (5 yellows); Fernandes illness flag 75%',prep:'Prep edge: −− (form, ban, creator flag)'},
+ LIV:{eur:'UCL',travel:'GW12: drew 1–1 at Everton — Szoboszlai 5\' (Wirtz assist); equaliser a Frimpong own goal',next:'GW13: Sunderland (H, Wed) — Gakpo due back 2 Dec (doubt); Sunderland missing Meunier (ban)',prep:'Prep edge: + (home) if derby legs recover'}};
  const fp=document.getElementById('focusPanel');
- if(FOCUS.includes(code)){const n=FOCUS_NOTES[code],conv=c[2]/c[4],created=(c[4]/11).toFixed(2);
+ if(FOCUS.includes(code)){const n=FOCUS_NOTES[code],conv=c[2]/c[4],created=(c[4]/12).toFixed(2);
   const convTxt=conv>=1.25?'🔥 Running very hot — expect finishing regression unless chance quality rises':conv>=1.05?'Scoring above chance quality — mild regression risk':conv>=0.9?'Converting at par — sustainable':'❄️ Under-converting — upside if finishing normalises (check finisher injuries/form)';
   fp.style.display='block';
   const creatorRows=(PLAYERS[code]||[]).map(p=>`<label style="display:inline-block;margin:3px 8px 3px 0;font-size:13px">${p[0]}${p[1]?` (${p[1]} chances)`:' '} <select data-player="${p[0]}" class="playerSel"><option ${playerStatus[p[0]]==='Fit'?'selected':''}>Fit</option><option ${playerStatus[p[0]]==='Doubt'?'selected':''}>Doubt</option><option ${playerStatus[p[0]]==='Out'?'selected':''}>Out</option></select></label>`).join('');
   fp.innerHTML=`<strong>⭐ ${c[0]} — focus detail</strong><br>`+
   `• <strong>Chance creators (frequency):</strong> ${(PLAYERS[code]||[]).map(p=>p[0]+(p[1]?` — ${p[1]} chances created`:'')).join(' · ')||'—'} <span style="color:#888">(Premier League/Football365, after GW11. Wirtz's 33 is the league's most — 10 in GW11 alone.)</span><br>`+creatorRows+`<br>`+
-  `• <strong>Chances created:</strong> ${created} xG/match (${(c[4]).toFixed(1)} xG in 11) · <strong>Chances conceded:</strong> ${(c[5]/11).toFixed(2)} xGA/match<br>`+
+  `• <strong>Chances created:</strong> ${created} xG/match (${(c[4]).toFixed(1)} xG in 12) · <strong>Chances conceded:</strong> ${(c[5]/12).toFixed(2)} xGA/match<br>`+
   `• <strong>Conversion:</strong> ${c[2]} goals from ${c[4].toFixed(1)} xG = <strong>${conv.toFixed(2)}×</strong> — ${convTxt}<br>`+
   `• <strong>Europe:</strong> ${n.eur}. ${n.travel}.<br>`+
   `• <strong>Next game prep:</strong> ${n.next}.<br>• <strong>${n.prep}</strong> <span style="color:#888">(Europe-fatigue % already applied in the table below; this panel explains it, and adds injuries/form the numbers can't see.)</span>`;}
@@ -371,7 +403,7 @@ document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList
 const refreshBtn=document.getElementById('refreshBtn');
 if(refreshBtn)refreshBtn.addEventListener('click',async()=>{
  const st=document.getElementById('refreshStatus'); const t=new Date().toLocaleString('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit',day:'numeric',month:'short'});
- st.innerHTML=` Checking for a newer app version & re-running… <strong>Last refreshed: ${t} (America/Toronto)</strong>. News snapshot built in: 26 Nov 2026 — open the source links above, toggle any changed player in the focus panel, and predictions update instantly. Latest verified: Yoro's red card v Liverpool <strong>rescinded on appeal</strong> (available for Man Utd); Costinha (Brighton) suspended GW12; Saka & Zubimendi out, Raya doubt (Arsenal); Gakpo out, Gravenberch & Munoz doubts (Liverpool); Mac Allister, Barcola, Gross, Maguire on 4 yellows — one booking from a ban.`;
+ st.innerHTML=` Checking for a newer app version & re-running… <strong>Last refreshed: ${t} (America/Toronto)</strong>. News snapshot built in: 26 Nov 2026 — open the source links above, toggle any changed player in the focus panel, and predictions update instantly. Post-GW12 (29 Nov): <strong>GW13 bans</strong> — Maguire (Man Utd, 5 yellows), Boscagli (Brighton), Kluivert (Bournemouth), Meunier (Sunderland), Tarkowski (Everton), Thiago (Brentford), Bogle (Leeds). Raya fit (started v City); Rice doubt (dead leg); Saka/Zubimendi out to ~20 Dec; Gakpo expected back 2 Dec; Costinha returns, Vuskovic doubt, Dunk injured (Brighton); Cherki missed City squad, Semenyo due back 2 Dec; Joao Pedro & Lacroix out (Chelsea); Fernandes illness flag (75%, FPL). <strong>4-yellow risks:</strong> Gross, Mac Allister, Barcola, Neto, Tavernier, McBurnie, Wissa, Delap, van de Ven.`;
  try{const reg=await navigator.serviceWorker.getRegistration(); if(reg)await reg.update()}catch(e){}
  renderClub(document.getElementById('clubSelect').value);});
 const chips=document.getElementById('focusChips');
@@ -383,13 +415,13 @@ let deferredPrompt=null; const installBtn=document.getElementById('installBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-block'});
 installBtn.addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none'}});
 // residual chart (actual - Fourier smoothed)
-new Chart(document.getElementById('resid'),{type:'bar',data:{labels:labels.slice(0,11),datasets:[{label:'Residual: actual − Fourier smoothed (xG / team-match)',data:scored.slice(0,11).map((v,i)=>+(v-FOUR_SMOOTH[i]).toFixed(3)),backgroundColor:scored.slice(0,11).map((v,i)=>v-FOUR_SMOOTH[i]>=0?'#ff2882':'#37003c')}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},title:{display:true,text:'Fourier residuals GW1–11 — spikes here are questions, not explanations'}},scales:{y:{title:{display:true,text:'Residual xG'}}}}});
+new Chart(document.getElementById('resid'),{type:'bar',data:{labels:labels.slice(0,12),datasets:[{label:'Residual: actual − Fourier smoothed (xG / team-match)',data:scored.slice(0,12).map((v,i)=>+(v-FOUR_SMOOTH[i]).toFixed(3)),backgroundColor:scored.slice(0,12).map((v,i)=>v-FOUR_SMOOTH[i]>=0?'#ff2882':'#37003c')}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},title:{display:true,text:'Fourier residuals GW1–12 — spikes here are questions, not explanations'}},scales:{y:{title:{display:true,text:'Residual xG'}}}}});
 // table
 const tb=document.querySelector('#tbl tbody');
 for(let gw=1;gw<=38;gw++){
  const tr=document.createElement('tr');
- if(gw<=11){const a=actual[gw-1];tr.innerHTML=`<td>GW${gw}</td><td>${a[1]}</td><td class="act">● Actual</td><td>${a[2].toFixed(2)}</td><td>${scored[gw-1].toFixed(2)} est.</td><td>${conceded[gw-1].toFixed(2)} est. (= scored)</td><td>${FOUR_SMOOTH[gw-1].toFixed(2)}</td><td>${(scored[gw-1]-FOUR_SMOOTH[gw-1]>=0?'+':'')+(scored[gw-1]-FOUR_SMOOTH[gw-1]).toFixed(2)}</td><td>—</td><td>—</td>`;}
- else{tr.innerHTML=`<td>GW${gw}</td><td>${projDates[gw-12]}</td><td class="proj">● Projected</td><td>—</td><td>${MU.toFixed(2)}</td><td>${MU.toFixed(2)} (= scored)</td><td>${FOUR_PROJ[gw-12].toFixed(2)}</td><td>—</td><td>${b68l[gw-1].toFixed(2)} – ${b68u[gw-1].toFixed(2)}</td><td>${b95l[gw-1].toFixed(2)} – ${b95u[gw-1].toFixed(2)}</td>`;}
+ if(gw<=12){const a=actual[gw-1];tr.innerHTML=`<td>GW${gw}</td><td>${a[1]}</td><td class="act">● Actual</td><td>${a[2].toFixed(2)}</td><td>${scored[gw-1].toFixed(2)} est.</td><td>${conceded[gw-1].toFixed(2)} est. (= scored)</td><td>${FOUR_SMOOTH[gw-1].toFixed(2)}</td><td>${(scored[gw-1]-FOUR_SMOOTH[gw-1]>=0?'+':'')+(scored[gw-1]-FOUR_SMOOTH[gw-1]).toFixed(2)}</td><td>—</td><td>—</td>`;}
+ else{tr.innerHTML=`<td>GW${gw}</td><td>${projDates[gw-13]}</td><td class="proj">● Projected</td><td>—</td><td>${MU.toFixed(2)}</td><td>${MU.toFixed(2)} (= scored)</td><td>${FOUR_PROJ[gw-13].toFixed(2)}</td><td>—</td><td>${b68l[gw-1].toFixed(2)} – ${b68u[gw-1].toFixed(2)}</td><td>${b95l[gw-1].toFixed(2)} – ${b95u[gw-1].toFixed(2)}</td>`;}
  tb.appendChild(tr);
 }
 </script>
